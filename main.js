@@ -1,40 +1,89 @@
-// Velvet Paws - Premium Pet Grooming Web Logic
+// CleanCo - Premium Luxury Cleaning Website Script
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Initialize Lucide Icons
+  // Initialize Lucide icons
   if (typeof lucide !== 'undefined') {
     lucide.createIcons();
   }
 
   /*--------------------------------------------------------------
-  # 1. Sticky Header & Active Link Highlighting on Scroll
+  # 1. Custom Cursor logic
+  --------------------------------------------------------------*/
+  const cursorDot = document.getElementById('customCursor');
+  const cursorRing = document.getElementById('customCursorRing');
+  
+  if (cursorDot && cursorRing) {
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      
+      // Instantly position the dot
+      cursorDot.style.left = `${mouseX}px`;
+      cursorDot.style.top = `${mouseY}px`;
+    });
+
+    // Smoothly lag the outer ring
+    const animateRing = () => {
+      const delay = 8; // speed divider
+      ringX += (mouseX - ringX) / delay;
+      ringY += (mouseY - ringY) / delay;
+
+      cursorRing.style.left = `${ringX}px`;
+      cursorRing.style.top = `${ringY}px`;
+
+      requestAnimationFrame(animateRing);
+    };
+    animateRing();
+
+    // Hover triggers: Scale up ring on hoverable tags
+    const hoverables = 'a, button, .wizard-selector-card, .pill-btn, .freq-card, .checkbox-card, input, textarea, select';
+    
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest(hoverables)) {
+        cursorRing.classList.add('hovered');
+      }
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (!e.target.closest(hoverables)) {
+        cursorRing.classList.remove('hovered');
+      }
+    });
+  }
+
+
+  /*--------------------------------------------------------------
+  # 2. Header scroll transitions & active link highlighters
   --------------------------------------------------------------*/
   const header = document.getElementById('header');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
 
   const handleScroll = () => {
-    // Sticky Header transition
+    // Glassmorphism state toggler
     if (window.scrollY > 50) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
     }
 
-    // Active Section Link Highlighting
-    let currentActiveId = '';
+    // Scroll Spy active navigation indicator
+    let currentSectionId = '';
     sections.forEach(section => {
-      const sectionTop = section.offsetTop - 120; // adjust offset for header height
+      const sectionTop = section.offsetTop - 150;
       const sectionHeight = section.offsetHeight;
       if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-        currentActiveId = section.getAttribute('id');
+        currentSectionId = section.getAttribute('id');
       }
     });
 
-    if (currentActiveId) {
+    if (currentSectionId) {
       navLinks.forEach(link => {
         link.classList.remove('active');
-        if (link.getAttribute('href') === `#${currentActiveId}`) {
+        if (link.getAttribute('href') === `#${currentSectionId}`) {
           link.classList.add('active');
         }
       });
@@ -42,28 +91,26 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.addEventListener('scroll', handleScroll);
-  // Run once on load to ensure state is correct
   handleScroll();
 
 
   /*--------------------------------------------------------------
-  # 2. Mobile Menu Toggle
+  # 3. Mobile Hamburger menu Overlay
   --------------------------------------------------------------*/
-  const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
   const mobileNavOverlay = document.getElementById('mobileNavOverlay');
-  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+  const mobileOverlayLinks = document.querySelectorAll('.mobile-nav-link');
 
-  const toggleMobileMenu = () => {
-    const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
-    mobileMenuToggle.setAttribute('aria-expanded', !isExpanded);
+  const toggleMobileNav = () => {
+    const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+    mobileMenuToggle.setAttribute('aria-expanded', !isOpen);
     mobileNavOverlay.classList.toggle('open');
-    document.body.style.overflow = isExpanded ? '' : 'hidden'; // lock scroll when menu open
+    document.body.style.overflow = isOpen ? '' : 'hidden'; // lock page scroll
   };
 
-  mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+  mobileMenuToggle.addEventListener('click', toggleMobileNav);
 
-  // Close mobile menu when a link is clicked
-  mobileNavLinks.forEach(link => {
+  mobileOverlayLinks.forEach(link => {
     link.addEventListener('click', () => {
       mobileMenuToggle.setAttribute('aria-expanded', 'false');
       mobileNavOverlay.classList.remove('open');
@@ -73,305 +120,399 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /*--------------------------------------------------------------
-  # 3. Scroll Trigger Fade-in Animations
+  # 4. Scroll-Trigger Animation Controller
   --------------------------------------------------------------*/
-  const fadeInUpElements = document.querySelectorAll('.fade-in-up');
-  
-  if ('IntersectionObserver' in window) {
-    const observerOptions = {
-      root: null, // viewport
-      threshold: 0.1, // trigger when 10% of element is visible
-      rootMargin: '0px 0px -50px 0px' // offset to trigger slightly before element is fully in view
-    };
+  const animatedElements = document.querySelectorAll('.fade-up');
 
-    const fadeInUpObserver = new IntersectionObserver((entries, observer) => {
+  if ('IntersectionObserver' in window) {
+    const fadeObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('animated');
-          observer.unobserve(entry.target); // stop observing once animated
+          observer.unobserve(entry.target);
         }
       });
-    }, observerOptions);
-
-    fadeInUpElements.forEach(element => {
-      fadeInUpObserver.observe(element);
+    }, {
+      root: null,
+      threshold: 0.05,
+      rootMargin: '0px 0px -60px 0px'
     });
+
+    animatedElements.forEach(elem => fadeObserver.observe(elem));
   } else {
-    // Fallback: show all elements if observer is not supported
-    fadeInUpElements.forEach(element => {
-      element.classList.add('animated');
-    });
+    animatedElements.forEach(elem => elem.classList.add('animated'));
   }
 
 
   /*--------------------------------------------------------------
-  # 4. Testimonials Slider
+  # 5. Interactive Before & After comparison slider
   --------------------------------------------------------------*/
-  const testimonialsWrapper = document.getElementById('testimonialsWrapper');
-  const testimonialSlides = document.querySelectorAll('.testimonial-slide');
-  const prevSlideBtn = document.getElementById('prevSlide');
-  const nextSlideBtn = document.getElementById('nextSlide');
-  const sliderDotsContainer = document.getElementById('sliderDots');
+  const sliderContainer = document.getElementById('sliderContainer');
+  const afterContainer = document.getElementById('afterContainer');
+  const dragHandle = document.getElementById('dragHandle');
   
-  let currentSlide = 0;
-  const totalSlides = testimonialSlides.length;
+  if (sliderContainer && afterContainer && dragHandle) {
+    let isDragging = false;
 
-  if (totalSlides > 0) {
-    // Dynamically generate dots
-    for (let i = 0; i < totalSlides; i++) {
-      const dot = document.createElement('div');
-      dot.classList.add('slider-dot');
-      if (i === 0) dot.classList.add('active');
-      dot.addEventListener('click', () => {
-        goToSlide(i);
-      });
-      sliderDotsContainer.appendChild(dot);
-    }
-
-    const dots = document.querySelectorAll('.slider-dot');
-
-    const updateSliderPosition = () => {
-      testimonialsWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
-      // Update dots
-      dots.forEach((dot, idx) => {
-        if (idx === currentSlide) {
-          dot.classList.add('active');
-        } else {
-          dot.classList.remove('active');
-        }
-      });
-    };
-
-    const goToSlide = (slideIndex) => {
-      currentSlide = (slideIndex + totalSlides) % totalSlides;
-      updateSliderPosition();
-    };
-
-    const nextSlide = () => goToSlide(currentSlide + 1);
-    const prevSlide = () => goToSlide(currentSlide - 1);
-
-    nextSlideBtn.addEventListener('click', nextSlide);
-    prevSlideBtn.addEventListener('click', prevSlide);
-
-    // Auto slide every 7 seconds
-    let slideInterval = setInterval(nextSlide, 7000);
-
-    const resetInterval = () => {
-      clearInterval(slideInterval);
-      slideInterval = setInterval(nextSlide, 7000);
-    };
-
-    [prevSlideBtn, nextSlideBtn, sliderDotsContainer].forEach(elem => {
-      elem.addEventListener('click', resetInterval);
+    // Custom cursor text hover listener
+    sliderContainer.addEventListener('mouseenter', () => {
+      if (cursorRing) cursorRing.classList.add('slider-hover');
     });
 
-    // Touch support for swiping on mobile
-    let touchStartX = 0;
-    let touchEndX = 0;
+    sliderContainer.addEventListener('mouseleave', () => {
+      if (!isDragging && cursorRing) {
+        cursorRing.classList.remove('slider-hover');
+      }
+    });
 
-    testimonialsWrapper.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
+    const setPosition = (clientX) => {
+      const rect = sliderContainer.getBoundingClientRect();
+      const relativeX = clientX - rect.left;
+      let percentage = (relativeX / rect.width) * 100;
+      
+      // Clamp between 0 and 100%
+      percentage = Math.max(0, Math.min(100, percentage));
 
-    testimonialsWrapper.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    }, { passive: true });
+      // Clip After image overlay and position slider handle line
+      afterContainer.style.clipPath = `polygon(0 0, ${percentage}% 0, ${percentage}% 100%, 0 100%)`;
+      dragHandle.style.left = `${percentage}%`;
+    };
 
-    const handleSwipe = () => {
-      const swipeThreshold = 50; // min distance in px
-      if (touchStartX - touchEndX > swipeThreshold) {
-        nextSlide();
-        resetInterval();
-      } else if (touchEndX - touchStartX > swipeThreshold) {
-        prevSlide();
-        resetInterval();
+    // Drag Actions
+    const startDrag = (e) => {
+      isDragging = true;
+      setPosition(e.clientX || e.touches[0].clientX);
+    };
+
+    const dragMove = (e) => {
+      if (!isDragging) return;
+      if (e.cancelable) {
+        e.preventDefault();
+      }
+      setPosition(e.clientX || (e.touches && e.touches[0].clientX));
+    };
+
+    const stopDrag = () => {
+      isDragging = false;
+      const isHovered = document.querySelector('#sliderContainer:hover');
+      if (!isHovered && cursorRing) {
+        cursorRing.classList.remove('slider-hover');
       }
     };
+
+    // Mouse Listeners
+    sliderContainer.addEventListener('mousedown', startDrag);
+    window.addEventListener('mousemove', dragMove);
+    window.addEventListener('mouseup', stopDrag);
+
+    // Touch Listeners
+    sliderContainer.addEventListener('touchstart', startDrag, { passive: true });
+    window.addEventListener('touchmove', dragMove, { passive: false });
+    window.addEventListener('touchend', stopDrag);
+
+    // Auto-demo Intro Animation: wiggles slider on mount to prompt interaction
+    const introAnimation = () => {
+      let step = 0;
+      const animateDemo = () => {
+        step++;
+        if (isDragging) return; // cancel intro if user takes control
+        
+        let targetPercent = 50;
+        if (step < 25) {
+          // Slide left to 30%
+          targetPercent = 50 - (20 * (step / 25));
+        } else if (step < 75) {
+          // Slide right to 70%
+          targetPercent = 30 + (40 * ((step - 25) / 50));
+        } else if (step < 100) {
+          // Slide back to center (50%)
+          targetPercent = 70 - (20 * ((step - 75) / 25));
+        } else {
+          return; // done
+        }
+
+        afterContainer.style.clipPath = `polygon(0 0, ${targetPercent}% 0, ${targetPercent}% 100%, 0 100%)`;
+        dragHandle.style.left = `${targetPercent}%`;
+        
+        requestAnimationFrame(animateDemo);
+      };
+      // Start after short delay
+      setTimeout(animateDemo, 1200);
+    };
+    introAnimation();
   }
 
+  /* Category tabs room switcher */
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const beforeImg = document.getElementById('beforeImg');
+  const afterImg = document.getElementById('afterImg');
 
-  /*--------------------------------------------------------------
-  # 5. Interactive styled Map (Leaflet)
-  --------------------------------------------------------------*/
-  const spaCoords = [47.6135, -122.3275]; // Pine Street, Seattle
-  const mapPlaceholder = document.querySelector('.map-loading-placeholder');
-
-  try {
-    // Verify if Leaflet script loaded
-    if (typeof L !== 'undefined') {
-      const map = L.map('map', {
-        center: spaCoords,
-        zoom: 15,
-        scrollWheelZoom: false
-      });
-
-      // CartoDB Positron - Premium, minimalist light gray style map
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
-        maxZoom: 20
-      }).addTo(map);
-
-      // Custom icon design using Sage Green accent color
-      const customPin = L.divIcon({
-        className: 'custom-map-pin',
-        html: `<div style="
-          width: 24px;
-          height: 24px;
-          background-color: #7C9E8A;
-          border: 3px solid #FFFFFF;
-          border-radius: 50%;
-          box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-          position: relative;
-        ">
-          <div style="
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: 5px solid transparent;
-            border-right: 5px solid transparent;
-            border-top: 6px solid #7C9E8A;
-          "></div>
-        </div>`,
-        iconSize: [24, 24],
-        iconAnchor: [12, 24]
-      });
-
-      const marker = L.marker(spaCoords, { icon: customPin }).addTo(map);
-      marker.bindPopup(`
-        <div style="font-family: 'Inter', sans-serif;">
-          <h4 style="font-family: 'Outfit', sans-serif; font-weight: 700; margin: 0 0 4px 0; color: #2C2C2C;">Velvet Paws Spa</h4>
-          <p style="margin: 0; font-size: 13px; color: #666;">1208 Pine Street, Seattle, WA 98101</p>
-        </div>
-      `).openPopup();
-
-      // Fade out placeholder when map initializes
-      if (mapPlaceholder) {
-        mapPlaceholder.style.opacity = '0';
-        setTimeout(() => mapPlaceholder.style.display = 'none', 300);
-      }
-    } else {
-      throw new Error('Leaflet library not loaded');
-    }
-  } catch (error) {
-    console.warn('Map initialization failed. Showing backup styled template.', error);
-    // Let placeholder remain visible with static fallback
-    if (mapPlaceholder) {
-      mapPlaceholder.innerHTML = `
-        <i data-lucide="map-pin" style="width: 32px; height: 32px; color: #7C9E8A;"></i>
-        <strong style="margin-top: 10px; color: #2C2C2C;">Velvet Paws Spa</strong>
-        <span style="font-size: 14px; text-align: center; padding: 0 20px;">1208 Pine Street, Seattle, WA 98101</span>
-      `;
-      if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-      }
-    }
-  }
-
-
-  /*--------------------------------------------------------------
-  # 6. Booking Form Validation & Booking Simulation Modal
-  --------------------------------------------------------------*/
-  const bookingForm = document.getElementById('bookingForm');
-  const successModal = document.getElementById('successModal');
-  const closeModalBtn = document.getElementById('closeModal');
-  const modalOkBtn = document.getElementById('btnModalOk');
-
-  // Summary labels in modal
-  const summaryOwner = document.getElementById('summaryOwner');
-  const summaryPet = document.getElementById('summaryPet');
-  const summaryService = document.getElementById('summaryService');
-  const summaryDate = document.getElementById('summaryDate');
-  const summaryPhone = document.getElementById('summaryPhone');
-
-  // Map option service names to human-readable names
-  const serviceNames = {
-    bath: 'Bath & Blow Dry',
-    groom: 'Full Grooming Spa',
-    nail: 'Nail Trim & File',
-    teeth: 'Teeth Cleaning',
-    deshed: 'De-shedding Treatment',
-    puppy: "Puppy's First Groom"
+  const imagesSources = {
+    kitchen: { before: '/images/before-kitchen.png', after: '/images/after-kitchen.png' },
+    bathroom: { before: '/images/before-bathroom.png', after: '/images/after-bathroom.png' },
+    living: { before: '/images/before-living.png', after: '/images/after-living.png' },
+    office: { before: '/images/before-office.png', after: '/images/after-office.png' }
   };
 
-  // Helper validation routines
-  const validateField = (input) => {
-    const group = input.closest('.form-group');
-    if (!group) return true;
+  tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const category = button.getAttribute('data-category');
+      if (!imagesSources[category]) return;
 
+      // Remove active from all tabs, add to current
+      tabButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+
+      // Simple transitions: fade out, swap source, fade back in
+      if (sliderContainer) {
+        sliderContainer.style.opacity = '0.3';
+        sliderContainer.style.transition = 'opacity 0.2s';
+        
+        setTimeout(() => {
+          beforeImg.src = imagesSources[category].before;
+          afterImg.src = imagesSources[category].after;
+          sliderContainer.style.opacity = '1';
+        }, 200);
+      }
+    });
+  });
+
+
+  /*--------------------------------------------------------------
+  # 6. Booking Wizard Form Panel
+  --------------------------------------------------------------*/
+  const wizardForm = document.getElementById('wizardForm');
+  const successState = document.getElementById('successState');
+  const wizardSteps = document.querySelectorAll('.wizard-step');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // Estimate labels
+  const estimatePrice = document.getElementById('estimatePrice');
+  const progressText = document.getElementById('progressText');
+  const progressFill = document.getElementById('progressFill');
+
+  let currentStep = 1;
+  const totalSteps = wizardSteps.length;
+
+  /* Form Selection State Variables */
+  let selectedService = 'home';
+  let basePrice = 120;
+  let bedroomAddPrice = 0;
+  let bathroomAddPrice = 0;
+  let extrasPrice = 0;
+  let frequencyDiscount = 1;
+
+  // Recalculates estimated price live
+  const updatePriceEstimate = () => {
+    const rawTotal = (basePrice + bedroomAddPrice + bathroomAddPrice + extrasPrice) * frequencyDiscount;
+    const finalTotal = Math.round(rawTotal);
+    
+    // Create estimate range (+/- $15 for realism)
+    const minRange = Math.round(finalTotal * 0.95);
+    const maxRange = Math.round(finalTotal * 1.05);
+
+    estimatePrice.textContent = `$${minRange}–$${maxRange}`;
+  };
+
+  // Step Indicator update
+  const updateWizardIndicator = () => {
+    progressText.textContent = `Step ${currentStep} of ${totalSteps}`;
+    const fillPercent = (currentStep / totalSteps) * 100;
+    progressFill.style.width = `${fillPercent}%`;
+
+    // Button states
+    if (currentStep === 1) {
+      prevBtn.style.display = 'none';
+      nextBtn.style.display = 'inline-flex';
+      submitBtn.style.display = 'none';
+    } else if (currentStep === totalSteps) {
+      prevBtn.style.display = 'inline-flex';
+      nextBtn.style.display = 'none';
+      submitBtn.style.display = 'inline-flex';
+    } else {
+      prevBtn.style.display = 'inline-flex';
+      nextBtn.style.display = 'inline-flex';
+      submitBtn.style.display = 'none';
+    }
+  };
+
+  // Navigation handlers
+  const goToStep = (stepNumber) => {
+    wizardSteps.forEach(step => {
+      step.classList.remove('active');
+      if (parseInt(step.getAttribute('data-step')) === stepNumber) {
+        step.classList.add('active');
+      }
+    });
+
+    currentStep = stepNumber;
+    updateWizardIndicator();
+  };
+
+  /* Step 1 Selector Handlers */
+  const serviceCards = document.querySelectorAll('.wizard-selector-card');
+  serviceCards.forEach(card => {
+    card.addEventListener('click', () => {
+      serviceCards.forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      selectedService = card.getAttribute('data-value');
+      basePrice = parseInt(card.getAttribute('data-price'));
+      updatePriceEstimate();
+    });
+  });
+
+  /* Step 2 Counter/Pill Handlers */
+  const setupPillSelection = (groupContainerId, callback) => {
+    const pills = document.querySelectorAll(`#${groupContainerId} .pill-btn`);
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll(`#${groupContainerId} .pill-btn`).forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        callback(pill.getAttribute('data-value'), parseInt(pill.getAttribute('data-addprice') || 0));
+      });
+    });
+  };
+
+  setupPillSelection('propertyTypeGroup', () => {});
+  
+  setupPillSelection('bedroomsGroup', (val, addPrice) => {
+    bedroomAddPrice = addPrice;
+    updatePriceEstimate();
+  });
+
+  setupPillSelection('bathroomsGroup', (val, addPrice) => {
+    bathroomAddPrice = addPrice;
+    updatePriceEstimate();
+  });
+
+  /* Extras Checkbox changes */
+  const extrasCheckboxes = document.querySelectorAll('.extras-checkbox-grid input[type="checkbox"]');
+  extrasCheckboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      extrasPrice = 0;
+      extrasCheckboxes.forEach(c => {
+        if (c.checked) {
+          extrasPrice += parseInt(c.getAttribute('data-price'));
+        }
+      });
+      updatePriceEstimate();
+    });
+  });
+
+  /* Step 3 scheduling and frequency selectors */
+  setupPillSelection('timeSlotGroup', () => {});
+
+  const freqCards = document.querySelectorAll('.frequency-grid .freq-card');
+  freqCards.forEach(card => {
+    card.addEventListener('click', () => {
+      freqCards.forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      frequencyDiscount = parseFloat(card.getAttribute('data-discount'));
+      updatePriceEstimate();
+    });
+  });
+
+  // Check date bounds (must choose upcoming date)
+  const bookingDateInput = document.getElementById('bookingDate');
+  if (bookingDateInput) {
+    const todayStr = new Date().toISOString().split('T')[0];
+    bookingDateInput.min = todayStr; // Set min tag bounds to today
+  }
+
+  /* Form Step Validations */
+  const validateStep = (stepNum) => {
     let isValid = true;
 
-    if (input.required) {
-      if (!input.value.trim()) {
+    if (stepNum === 3) {
+      // Validate Date Input
+      const dateVal = bookingDateInput.value;
+      const group = bookingDateInput.closest('.form-field-group');
+      if (!dateVal) {
+        group.classList.add('invalid');
         isValid = false;
+      } else {
+        const chosenDate = new Date(dateVal + 'T00:00:00');
+        const today = new Date();
+        today.setHours(0,0,0,0);
+        if (chosenDate < today) {
+          group.classList.add('invalid');
+          isValid = false;
+        } else {
+          group.classList.remove('invalid');
+        }
       }
     }
 
-    if (isValid && input.type === 'tel') {
-      // Basic phone format check: min 10 digits
-      const phoneDigits = input.value.replace(/\D/g, '');
-      if (phoneDigits.length < 10) {
-        isValid = false;
-      }
-    }
+    if (stepNum === 4) {
+      // Validate contact fields
+      const name = document.getElementById('fullName');
+      const email = document.getElementById('email');
+      const tel = document.getElementById('tel');
+      const addr = document.getElementById('address');
 
-    if (isValid && input.type === 'date') {
-      // Date must be today or in the future
-      const selectedDate = new Date(input.value + 'T00:00:00');
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      if (selectedDate < today) {
-        isValid = false;
-      }
-    }
+      const validateField = (input, testFn) => {
+        const group = input.closest('.form-field-group');
+        if (!input.value.trim() || (testFn && !testFn(input.value.trim()))) {
+          group.classList.add('invalid');
+          isValid = false;
+        } else {
+          group.classList.remove('neutral');
+          group.classList.remove('invalid');
+        }
+      };
 
-    if (isValid) {
-      group.classList.remove('invalid');
-    } else {
-      group.classList.add('invalid');
+      validateField(name);
+      
+      validateField(email, (val) => {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(val);
+      });
+      
+      validateField(tel, (val) => {
+        const phoneDigits = val.replace(/\D/g, '');
+        return phoneDigits.length >= 10;
+      });
+
+      validateField(addr);
     }
 
     return isValid;
   };
 
-  // Real-time input listener validation
-  const formInputs = bookingForm.querySelectorAll('input, select, textarea');
-  formInputs.forEach(input => {
-    input.addEventListener('input', () => {
-      validateField(input);
-    });
-    input.addEventListener('change', () => {
-      validateField(input);
+  // Real-time input listeners to remove error classes
+  const formFields = wizardForm.querySelectorAll('input, select, textarea');
+  formFields.forEach(field => {
+    field.addEventListener('input', () => {
+      const group = field.closest('.form-field-group');
+      if (group) group.classList.remove('invalid');
     });
   });
 
-  // Handle Form Submission
-  bookingForm.addEventListener('submit', (e) => {
+  // Next Click handler
+  nextBtn.addEventListener('click', () => {
+    if (validateStep(currentStep)) {
+      goToStep(currentStep + 1);
+    }
+  });
+
+  // Prev Click handler
+  prevBtn.addEventListener('click', () => {
+    goToStep(currentStep - 1);
+  });
+
+  // Wizard Submit booking
+  wizardForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    let isFormValid = true;
-    formInputs.forEach(input => {
-      const fieldValid = validateField(input);
-      if (!fieldValid) {
-        isFormValid = false;
-      }
-    });
+    if (validateStep(4)) {
+      const clientName = document.getElementById('fullName').value;
+      const clientEmail = document.getElementById('email').value;
+      const chosenDateStr = bookingDateInput.value;
 
-    if (isFormValid) {
-      // Gather Values
-      const ownerNameVal = document.getElementById('ownerName').value;
-      const phoneVal = document.getElementById('phone').value;
-      const petNameVal = document.getElementById('petName').value;
-      const serviceVal = document.getElementById('service').value;
-      const dateVal = document.getElementById('date').value;
-
-      // Format Date
-      const dateObj = new Date(dateVal + 'T00:00:00');
+      // Format date for visual output
+      const dateObj = new Date(chosenDateStr + 'T00:00:00');
       const formattedDate = dateObj.toLocaleDateString('en-US', {
         weekday: 'long',
         year: 'numeric',
@@ -379,53 +520,169 @@ document.addEventListener('DOMContentLoaded', () => {
         day: 'numeric'
       });
 
-      // Populating the modal labels
-      summaryOwner.textContent = ownerNameVal;
-      summaryPet.textContent = petNameVal;
-      summaryService.textContent = serviceNames[serviceVal] || 'Grooming Treatment';
-      summaryDate.textContent = formattedDate;
-      summaryPhone.textContent = phoneVal;
+      // Populate Success Labels
+      document.getElementById('confName').textContent = clientName;
+      document.getElementById('confDate').textContent = formattedDate;
+      document.getElementById('confEmail').textContent = clientEmail;
 
-      // Open Modal
-      successModal.classList.add('active');
-      document.body.style.overflow = 'hidden'; // lock scroll
+      // Hide wizard headers and form
+      document.querySelector('.form-wizard-header').style.display = 'none';
+      wizardForm.style.display = 'none';
 
-      // Save Booking details in local storage for demonstration
-      localStorage.setItem('velvetPawsBooking', JSON.stringify({
-        ownerName: ownerNameVal,
-        phone: phoneVal,
-        petName: petNameVal,
-        service: serviceVal,
-        date: dateVal,
+      // Show success screen
+      successState.style.display = 'block';
+
+      // Save reservation to local storage
+      localStorage.setItem('cleancoBooking', JSON.stringify({
+        name: clientName,
+        email: clientEmail,
+        phone: document.getElementById('tel').value,
+        address: document.getElementById('address').value,
+        service: selectedService,
+        date: chosenDateStr,
         timestamp: new Date().toISOString()
       }));
-
-      // Reset Form fields
-      bookingForm.reset();
-      formInputs.forEach(input => {
-        const group = input.closest('.form-group');
-        if (group) group.classList.remove('invalid');
-      });
     } else {
-      // Scroll to the first invalid element
-      const firstInvalid = bookingForm.querySelector('.form-group.invalid');
+      // scroll to error
+      const firstInvalid = wizardForm.querySelector('.form-field-group.invalid');
       if (firstInvalid) {
         firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
   });
 
-  // Modal Closing Triggers
-  const closeModal = () => {
-    successModal.classList.remove('active');
-    document.body.style.overflow = ''; // restore scroll
+  // Restart Booking Wizard
+  const restartBtn = document.getElementById('btnRestartWizard');
+  if (restartBtn) {
+    restartBtn.addEventListener('click', () => {
+      // Reset form variables
+      wizardForm.reset();
+      selectedService = 'home';
+      basePrice = 120;
+      bedroomAddPrice = 0;
+      bathroomAddPrice = 0;
+      extrasPrice = 0;
+      frequencyDiscount = 1;
+
+      // Reset selection cards
+      serviceCards.forEach(c => c.classList.remove('active'));
+      document.querySelector('.wizard-selector-card[data-value="home"]').classList.add('active');
+
+      // Reset pills
+      const resetPills = (pillsContainerId) => {
+        const pills = document.querySelectorAll(`#${pillsContainerId} .pill-btn`);
+        pills.forEach(p => p.classList.remove('active'));
+        if (pills.length > 0) pills[0].classList.add('active');
+      };
+      resetPills('propertyTypeGroup');
+      resetPills('bedroomsGroup');
+      resetPills('bathroomsGroup');
+      resetPills('timeSlotGroup');
+
+      // Reset freq cards
+      freqCards.forEach(c => c.classList.remove('active'));
+      document.querySelector('.frequency-grid .freq-card[data-value="onetime"]').classList.add('active');
+
+      // Restore wizard form panels visibility
+      successState.style.display = 'none';
+      document.querySelector('.form-wizard-header').style.display = 'flex';
+      wizardForm.style.display = 'flex';
+
+      updatePriceEstimate();
+      goToStep(1);
+    });
+  }
+
+  // Calendar click actions
+  const setupCalendarLinks = () => {
+    const cals = ['addGoogleCal', 'addAppleCal', 'addOutlookCal'];
+    cals.forEach(calId => {
+      const btn = document.getElementById(calId);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          alert('Event calendar invite simulated! (ICS export in production)');
+        });
+      }
+    });
+  };
+  setupCalendarLinks();
+
+
+  /*--------------------------------------------------------------
+  # 7. Count-Up Stats banner & Before/After stats observer
+  --------------------------------------------------------------*/
+  const statsElements = document.querySelectorAll('.stat-number, .banner-stat-num');
+
+  const startCountUp = (element) => {
+    const target = parseFloat(element.getAttribute('data-target'));
+    const duration = 1500; // ms
+    const decimals = parseInt(element.getAttribute('data-decimals') || 0);
+    const startTime = performance.now();
+
+    const updateCount = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      
+      // easeOutQuad transition
+      const easeProgress = progress * (2 - progress);
+      const currentVal = easeProgress * target;
+
+      if (decimals > 0) {
+        element.textContent = currentVal.toFixed(decimals);
+      } else {
+        element.textContent = Math.floor(currentVal).toLocaleString();
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(updateCount);
+      } else {
+        // ensure target is exact
+        if (decimals > 0) {
+          element.textContent = target.toFixed(decimals);
+        } else {
+          element.textContent = target.toLocaleString();
+        }
+      }
+    };
+
+    requestAnimationFrame(updateCount);
   };
 
-  closeModalBtn.addEventListener('click', closeModal);
-  modalOkBtn.addEventListener('click', closeModal);
-  successModal.addEventListener('click', (e) => {
-    if (e.target === successModal) {
-      closeModal();
-    }
-  });
+  if ('IntersectionObserver' in window) {
+    const statsObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startCountUp(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    statsElements.forEach(elem => statsObserver.observe(elem));
+  } else {
+    statsElements.forEach(elem => {
+      const decimals = parseInt(elem.getAttribute('data-decimals') || 0);
+      const target = parseFloat(elem.getAttribute('data-target'));
+      elem.textContent = decimals > 0 ? target.toFixed(decimals) : target.toLocaleString();
+    });
+  }
+
+
+  /*--------------------------------------------------------------
+  # 8. Newsletter Signup Simulation
+  --------------------------------------------------------------*/
+  const newsletterForm = document.getElementById('newsletterForm');
+  const newsletterSuccess = document.getElementById('newsletterSuccess');
+
+  if (newsletterForm && newsletterSuccess) {
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailVal = document.getElementById('newsletterEmail').value;
+      if (emailVal) {
+        newsletterForm.style.display = 'none';
+        document.querySelector('.newsletter-label').style.display = 'none';
+        newsletterSuccess.style.display = 'block';
+      }
+    });
+  }
 });

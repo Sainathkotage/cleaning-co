@@ -3,47 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Velvet Paws | Premium Pet Grooming & Spa</title>
-  <meta name="description" content="Professional, gentle, and eco-friendly pet grooming in a stress-free environment. A luxury spa experience for your beloved pets.">
+  <title>CleanCo | Luxury Home & Commercial Cleaning Services</title>
+  <meta name="description" content="Premium professional cleaning services that feel like a 5-star hotel concierge. Insured, eco-friendly, and meticulously detailed cleaning in Seattle.">
   
-  <!-- Google Fonts: Outfit (Headings) & Inter (Body) -->
+  <!-- Google Fonts: Plus Jakarta Sans (Headings), Playfair Display (Editorial), Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  
-  <!-- Leaflet Map CSS for clean styled map -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-  <!-- Header & Navigation -->
+  <!-- Custom Cursor for Desktop -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="custom-cursor-ring" id="customCursorRing">
+    <span class="cursor-label" id="cursorLabel">Drag ↔</span>
+  </div>
+
+  <!-- Navigation / Floating Navbar -->
   <header id="header" class="site-header">
     <div class="container header-container">
       <a href="#" class="logo" id="logo">
-        <span class="logo-icon"><i data-lucide="scissors"></i></span>
-        <span class="logo-text">Velvet Paws</span>
+        <span class="logo-text">CleanCo</span>
+        <span class="logo-dot">.</span>
       </a>
       
-      <!-- Desktop Navigation -->
       <nav class="desktop-nav" aria-label="Main Navigation">
         <ul>
           <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#before-after" class="nav-link">Before & After</a></li>
           <li><a href="#services" class="nav-link">Services</a></li>
-          <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#pricing" class="nav-link">Pricing</a></li>
+          <li><a href="#process" class="nav-link">How It Works</a></li>
           <li><a href="#testimonials" class="nav-link">Reviews</a></li>
         </ul>
       </nav>
       
       <div class="nav-cta-container">
-        <a href="#booking" class="btn btn-primary nav-cta">Book Now</a>
-        <button class="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
-          <span class="hamburger-bar"></span>
+        <a href="#booking" class="btn btn-primary nav-cta">Get a Free Quote</a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
         </button>
@@ -56,11 +57,11 @@
     <nav class="mobile-nav" aria-label="Mobile Navigation">
       <ul>
         <li><a href="#hero" class="mobile-nav-link">Home</a></li>
+        <li><a href="#before-after" class="mobile-nav-link">Before & After</a></li>
         <li><a href="#services" class="mobile-nav-link">Services</a></li>
-        <li><a href="#about" class="mobile-nav-link">About</a></li>
-        <li><a href="#pricing" class="mobile-nav-link">Pricing</a></li>
+        <li><a href="#process" class="mobile-nav-link">How It Works</a></li>
         <li><a href="#testimonials" class="mobile-nav-link">Reviews</a></li>
-        <li><a href="#booking" class="mobile-nav-link btn btn-primary">Book an Appointment</a></li>
+        <li><a href="#booking" class="mobile-nav-link btn btn-primary">Book a Clean</a></li>
       </ul>
     </nav>
   </div>
@@ -68,125 +69,249 @@
   <main>
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
-      <div class="hero-bg-overlay"></div>
       <div class="container hero-container">
-        <div class="hero-content fade-in-up">
-          <span class="hero-subtitle">Premium Spa Experience</span>
-          <h1 class="hero-title">Your Pet, Perfectly Groomed.</h1>
-          <p class="hero-text">Professional grooming in a calm, stress-free environment designed for your pet's comfort and well-being.</p>
+        <!-- Left Side: Copy -->
+        <div class="hero-content fade-up">
+          <span class="hero-eyebrow">Professional Cleaning Services</span>
+          <h1 class="hero-title">We Make Spaces<br>Feel Brand New.</h1>
+          <p class="hero-text">Spotless results, every time. Experience a luxury lifestyle cleaning service tailored for 5-star home comfort, trusted by 2,000+ homeowners and businesses across Seattle.</p>
+          
           <div class="hero-actions">
-            <a href="#booking" class="btn btn-primary btn-lg">Book an Appointment</a>
-            <a href="#services" class="btn btn-outline btn-lg">Explore Services</a>
+            <a href="#booking" class="btn btn-primary btn-lg">Book a Clean</a>
+            <a href="#before-after" class="btn btn-outline btn-lg">
+              <span>See Our Work</span>
+              <i data-lucide="arrow-right" class="btn-arrow"></i>
+            </a>
+          </div>
+
+          <!-- Trust Row -->
+          <div class="hero-trust-row">
+            <div class="trust-item">
+              <div class="stars-icon">
+                <i data-lucide="star"></i>
+                <i data-lucide="star"></i>
+                <i data-lucide="star"></i>
+                <i data-lucide="star"></i>
+                <i data-lucide="star"></i>
+              </div>
+              <span><strong>4.9 Rating</strong></span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span><strong>2,000+</strong> Cleans</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span><strong>100%</strong> Satisfaction</span>
+            </div>
           </div>
         </div>
-        <div class="hero-image-wrapper fade-in-up delay-200">
-          <div class="hero-image-glow"></div>
+
+        <!-- Right Side: Clean Interior Photo & Floating Badge -->
+        <div class="hero-visual-wrapper fade-up delay-200">
           <div class="hero-image-container">
-            <img src="/images/hero-dog.png" alt="Happy, clean, and groomed dog sitting relaxed" class="hero-img" loading="eager">
+            <img src="/images/hero-interior.png" alt="Immaculately clean, high-end modern living room with warm natural light" class="hero-img">
+            <div class="hero-image-overlay"></div>
           </div>
-          <div class="hero-badge hero-badge-top">
-            <span class="badge-icon"><i data-lucide="sparkles"></i></span>
-            <div class="badge-text">
-              <span class="badge-title">5-Star Spa</span>
-              <span class="badge-sub">Rated by 1.2k+ pets</span>
-            </div>
-          </div>
-          <div class="hero-badge hero-badge-bottom">
-            <span class="badge-icon"><i data-lucide="shield-check"></i></span>
-            <div class="badge-text">
-              <span class="badge-title">Certified Groomers</span>
-              <span class="badge-sub">Gentle & caring care</span>
-            </div>
+          <!-- Floating Badge -->
+          <div class="floating-badge">
+            <span class="badge-icon">♻️</span>
+            <span class="badge-text">Eco-Friendly Products</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services-section section-padding">
-      <div class="container">
-        <div class="section-header text-center fade-in-up">
-          <span class="section-subtitle">Our Expertise</span>
-          <h2 class="section-title">Nurturing Services</h2>
-          <p class="section-text">Every service is tailored to your pet's breed, coat type, and individual personality to ensure a relaxing visit.</p>
+    <!-- Social Proof Ticker (Marquee) -->
+    <section class="marquee-section">
+      <div class="marquee-container">
+        <div class="marquee-content">
+          <span>★ Rated #1 in Seattle</span><span class="ticker-divider">✦</span>
+          <span>2,000+ Happy Clients</span><span class="ticker-divider">✦</span>
+          <span>Same-Day Booking Available</span><span class="ticker-divider">✦</span>
+          <span>Eco-Certified Products</span><span class="ticker-divider">✦</span>
+          <span>Insured & Bonded Team</span><span class="ticker-divider">✦</span>
+          <span>100% Satisfaction Guarantee</span><span class="ticker-divider">✦</span>
+          <!-- Duplicate content for infinite scrolling -->
+          <span>★ Rated #1 in Seattle</span><span class="ticker-divider">✦</span>
+          <span>2,000+ Happy Clients</span><span class="ticker-divider">✦</span>
+          <span>Same-Day Booking Available</span><span class="ticker-divider">✦</span>
+          <span>Eco-Certified Products</span><span class="ticker-divider">✦</span>
+          <span>Insured & Bonded Team</span><span class="ticker-divider">✦</span>
+          <span>100% Satisfaction Guarantee</span><span class="ticker-divider">✦</span>
         </div>
-        
-        <div class="services-grid">
-          <!-- Card 1 -->
-          <div class="service-card fade-in-up delay-100">
-            <div class="service-icon">
-              <i data-lucide="bath"></i>
+      </div>
+    </section>
+
+    <!-- Before & After Section (Centerpiece) -->
+    <section id="before-after" class="before-after-section section-padding">
+      <div class="container">
+        <div class="section-header text-center fade-up">
+          <span class="section-subtitle">The Proof is in the Clean</span>
+          <h2 class="section-title">See the Difference We Make</h2>
+          <p class="section-text text-center-max">Real results from real cleans. No filters. No staging. Just spotless spaces that feel satisfying.</p>
+        </div>
+
+        <!-- Room Category Tabs -->
+        <div class="category-tabs-container fade-up delay-100">
+          <div class="category-tabs">
+            <button class="tab-btn active" data-category="kitchen">Kitchen</button>
+            <button class="tab-btn" data-category="bathroom">Bathroom</button>
+            <button class="tab-btn" data-category="living">Living Room</button>
+            <button class="tab-btn" data-category="office">Office Space</button>
+          </div>
+        </div>
+
+        <!-- Main Slider Component -->
+        <div class="slider-wrapper-outer fade-up delay-200" id="sliderContainer">
+          <div class="slider-wrapper">
+            <!-- Underneath image (Before) -->
+            <div class="slider-image-before">
+              <img id="beforeImg" src="/images/before-kitchen.png" alt="Kitchen before cleaning">
+              <span class="badge-label label-before">BEFORE</span>
+              <div class="before-vignette"></div>
             </div>
-            <h3 class="service-title">Bath & Blow Dry</h3>
-            <p class="service-desc">Hydro-massage wash, premium natural shampoo, warm blow dry, full brush out, and ear cleaning.</p>
-            <div class="service-footer">
-              <span class="service-price">From $45</span>
-              <a href="#booking" class="service-link">Select <i data-lucide="arrow-right"></i></a>
+            
+            <!-- Clipping image (After) -->
+            <div class="slider-image-after" id="afterContainer">
+              <img id="afterImg" src="/images/after-kitchen.png" alt="Kitchen after cleaning">
+              <span class="badge-label label-after">AFTER</span>
+            </div>
+
+            <!-- Drag Handle Line -->
+            <div class="slider-drag-handle" id="dragHandle">
+              <div class="handle-button">
+                <i data-lucide="chevrons-left-right"></i>
+              </div>
             </div>
           </div>
-          
-          <!-- Card 2 -->
-          <div class="service-card fade-in-up delay-200">
-            <div class="service-icon">
-              <i data-lucide="scissors"></i>
+        </div>
+
+        <!-- Supporting Stats Counters -->
+        <div class="stats-counters-grid fade-up delay-300">
+          <div class="stat-card">
+            <div class="stat-num-container">
+              <span class="stat-number" data-target="98">0</span><span class="stat-unit">%</span>
             </div>
-            <h3 class="service-title">Full Groom</h3>
-            <p class="service-desc">Includes Bath & Blow Dry, custom breed-standard haircut, sanitary trim, and detailed styling.</p>
-            <div class="service-footer">
-              <span class="service-price">From $75</span>
-              <a href="#booking" class="service-link">Select <i data-lucide="arrow-right"></i></a>
+            <p class="stat-label">Client Satisfaction Rate</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-card">
+            <div class="stat-num-container">
+              <span class="stat-number" data-target="4">0</span><span class="stat-unit">hrs</span>
+            </div>
+            <p class="stat-label">Average Clean Time</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-card">
+            <div class="stat-num-container">
+              <span class="stat-number" data-target="0">0</span>
+            </div>
+            <p class="stat-label">Complaints This Year</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Bento Section -->
+    <section id="services" class="services-section section-padding bg-offwhite">
+      <div class="container">
+        <div class="section-header text-center fade-up">
+          <span class="section-subtitle">Premium Categories</span>
+          <h2 class="section-title">Everything Clean, Under One Roof</h2>
+          <p class="section-text">Choose your tailored cleaning plan. Our professional teams handle the rest with meticulous detail.</p>
+        </div>
+
+        <!-- Bento Box Grid -->
+        <div class="bento-grid">
+          <!-- Featured Card: Spans 2 columns on desktop -->
+          <div class="bento-card bento-featured fade-up delay-100">
+            <div class="featured-badge">MOST POPULAR</div>
+            <div class="bento-card-content">
+              <div class="bento-icon-wrapper">
+                <i data-lucide="sparkles"></i>
+              </div>
+              <h3 class="bento-title">Deep Home Clean</h3>
+              <p class="bento-desc">A deep, comprehensive sanitization of your home. Includes interior windows, baseboards, door frames, inside the oven/fridge, and detailed polishing of all fixtures.</p>
+              <div class="bento-footer">
+                <span class="bento-price">From $189</span>
+                <a href="#booking" class="bento-link">Book Now <i data-lucide="arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bento-card fade-up delay-200">
+            <div class="bento-card-content">
+              <div class="bento-icon-wrapper">
+                <i data-lucide="calendar"></i>
+              </div>
+              <h3 class="bento-title">Regular Maintenance</h3>
+              <p class="bento-desc">Weekly or bi-weekly visits to keep your living space continuously pristine and fresh.</p>
+              <div class="bento-footer">
+                <span class="bento-price">From $89</span>
+                <a href="#booking" class="bento-link">Select <i data-lucide="arrow-right"></i></a>
+              </div>
             </div>
           </div>
 
           <!-- Card 3 -->
-          <div class="service-card fade-in-up delay-300">
-            <div class="service-icon">
-              <i data-lucide="sparkles"></i>
-            </div>
-            <h3 class="service-title">Nail Trim & File</h3>
-            <p class="service-desc">Precision nail clipping and grinding for smooth edges, protecting your floors and their paws.</p>
-            <div class="service-footer">
-              <span class="service-price">From $20</span>
-              <a href="#booking" class="service-link">Select <i data-lucide="arrow-right"></i></a>
+          <div class="bento-card fade-up delay-300">
+            <div class="bento-card-content">
+              <div class="bento-icon-wrapper">
+                <i data-lucide="package"></i>
+              </div>
+              <h3 class="bento-title">Move In / Move Out</h3>
+              <p class="bento-desc">Complete detailing to ensure you get your deposit back or walk into a fresh slate.</p>
+              <div class="bento-footer">
+                <span class="bento-price">From $249</span>
+                <a href="#booking" class="bento-link">Select <i data-lucide="arrow-right"></i></a>
+              </div>
             </div>
           </div>
 
           <!-- Card 4 -->
-          <div class="service-card fade-in-up delay-100">
-            <div class="service-icon">
-              <i data-lucide="heart"></i>
-            </div>
-            <h3 class="service-title">Teeth Cleaning</h3>
-            <p class="service-desc">Enzymatic brushing and breath freshening spray to promote optimal dental hygiene and fresh breath.</p>
-            <div class="service-footer">
-              <span class="service-price">From $25</span>
-              <a href="#booking" class="service-link">Select <i data-lucide="arrow-right"></i></a>
+          <div class="bento-card fade-up delay-100">
+            <div class="bento-card-content">
+              <div class="bento-icon-wrapper">
+                <i data-lucide="briefcase"></i>
+              </div>
+              <h3 class="bento-title">Office & Commercial</h3>
+              <p class="bento-desc">Bespoke sanitizing routines for office desks, shared lounges, meetings rooms, and storefronts.</p>
+              <div class="bento-footer">
+                <span class="bento-price">From $149</span>
+                <a href="#booking" class="bento-link">Select <i data-lucide="arrow-right"></i></a>
+              </div>
             </div>
           </div>
 
           <!-- Card 5 -->
-          <div class="service-card fade-in-up delay-200">
-            <div class="service-icon">
-              <i data-lucide="wind"></i>
-            </div>
-            <h3 class="service-title">De-shedding Treatment</h3>
-            <p class="service-desc">Undercoat blowout, FURminator brushing, and specialized deshedding shampoo to reduce shedding up to 90%.</p>
-            <div class="service-footer">
-              <span class="service-price">From $60</span>
-              <a href="#booking" class="service-link">Select <i data-lucide="arrow-right"></i></a>
+          <div class="bento-card fade-up delay-200">
+            <div class="bento-card-content">
+              <div class="bento-icon-wrapper">
+                <i data-lucide="sofa"></i>
+              </div>
+              <h3 class="bento-title">Carpet & Upholstery</h3>
+              <p class="bento-desc">Deep steam extraction to lift allergens, stains, and odors from fabrics and rugs.</p>
+              <div class="bento-footer">
+                <span class="bento-price">From $119</span>
+                <a href="#booking" class="bento-link">Select <i data-lucide="arrow-right"></i></a>
+              </div>
             </div>
           </div>
 
           <!-- Card 6 -->
-          <div class="service-card fade-in-up delay-300">
-            <div class="service-icon">
-              <i data-lucide="smile"></i>
-            </div>
-            <h3 class="service-title">Puppy's First Groom</h3>
-            <p class="service-desc">A gentle, patient introduction to grooming for puppies under 6 months. Slow, positive reinforcement focus.</p>
-            <div class="service-footer">
-              <span class="service-price">From $35</span>
-              <a href="#booking" class="service-link">Select <i data-lucide="arrow-right"></i></a>
+          <div class="bento-card fade-up delay-300">
+            <div class="bento-card-content">
+              <div class="bento-icon-wrapper">
+                <i data-lucide="hotel"></i>
+              </div>
+              <h3 class="bento-title">Airbnb Turnovers</h3>
+              <p class="bento-desc">Hotel-standard resets including linen change, staging, restocked amenities, and fast turnarounds.</p>
+              <div class="bento-footer">
+                <span class="bento-price">From $99</span>
+                <a href="#booking" class="bento-link">Select <i data-lucide="arrow-right"></i></a>
+              </div>
             </div>
           </div>
         </div>
@@ -194,506 +319,578 @@
     </section>
 
     <!-- How It Works Section -->
-    <section id="process" class="process-section section-padding bg-cream-dark">
+    <section id="process" class="process-section section-padding">
       <div class="container">
-        <div class="section-header text-center fade-in-up">
-          <span class="section-subtitle">Easy & Stress-Free</span>
+        <div class="section-header text-center fade-up">
+          <span class="section-subtitle">Effortlessly Simple</span>
           <h2 class="section-title">How It Works</h2>
-          <p class="section-text">We make the grooming experience smooth and simple for both you and your furry companion.</p>
+          <p class="section-text">From booking online to enjoying a spotless home, we keep things simple.</p>
         </div>
 
-        <div class="process-timeline-container fade-in-up delay-200">
-          <div class="process-timeline-line"></div>
-          <div class="process-timeline">
+        <!-- Horizontal Timeline -->
+        <div class="timeline-container fade-up delay-200">
+          <div class="timeline-connecting-line" id="timelineLine"></div>
+          <div class="timeline-steps">
             <!-- Step 1 -->
-            <div class="process-step">
-              <div class="step-number">1</div>
+            <div class="timeline-step">
+              <div class="step-icon-box"><i data-lucide="smartphone"></i></div>
+              <div class="step-num-node">01</div>
               <h3 class="step-title">Book Online</h3>
-              <p class="step-desc">Choose a service, select a date and time that fits your schedule, and provide pet details.</p>
+              <p class="step-desc">Choose your service, options, and secure a convenient date in under 60 seconds.</p>
             </div>
-            <!-- Step 2 -->
-            <div class="process-step">
-              <div class="step-number">2</div>
-              <h3 class="step-title">Drop Off Your Pet</h3>
-              <p class="step-desc">Bring your pet in for a quick consultation where we discuss preferences and analyze their coat.</p>
-            </div>
-            <!-- Step 3 -->
-            <div class="process-step">
-              <div class="step-number">3</div>
-              <h3 class="step-title">Pick Up Happy & Clean</h3>
-              <p class="step-desc">Receive a text when they are ready. Pick up your clean, relaxed pet looking and smelling wonderful!</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About / Trust Section -->
-    <section id="about" class="about-section section-padding">
-      <div class="container about-container">
-        <div class="about-image-wrapper fade-in-up">
-          <div class="about-image-glow"></div>
-          <div class="about-image-container">
-            <img src="/images/about-groomer.png" alt="Groomer gently brushing a clean dog" class="about-img" loading="lazy">
-          </div>
-          <div class="about-experience-badge">
-            <span class="exp-number">10+</span>
-            <span class="exp-text">Years of Gentle Care</span>
-          </div>
-        </div>
-
-        <div class="about-content fade-in-up delay-200">
-          <span class="section-subtitle">Our Philosophy</span>
-          <h2 class="section-title">Caring for Your Pet Like Our Own</h2>
-          <p class="about-text">
-            We believe every pet deserves to look and feel their best. Our certified groomers use only gentle, eco-friendly products in a calm, clean environment — because your pet's comfort comes first.
-          </p>
-          <p class="about-trust-statement">
-            <i data-lucide="heart" class="heart-icon"></i> Trusted by <strong>1,200+</strong> pet owners in Seattle
-          </p>
-
-          <div class="trust-badges-grid">
-            <div class="trust-badge">
-              <span class="badge-icon-wrapper"><i data-lucide="award"></i></span>
-              <div class="trust-badge-info">
-                <h4>Certified Groomers</h4>
-                <p>IPG certified professional pet stylists.</p>
-              </div>
-            </div>
-            <div class="trust-badge">
-              <span class="badge-icon-wrapper"><i data-lucide="smile"></i></span>
-              <div class="trust-badge-info">
-                <h4>Gentle Handling</h4>
-                <p>Fear-free techniques for a calm visit.</p>
-              </div>
-            </div>
-            <div class="trust-badge">
-              <span class="badge-icon-wrapper"><i data-lucide="leaf"></i></span>
-              <div class="trust-badge-info">
-                <h4>Eco Products</h4>
-                <p>100% natural, biodegradable shampoos.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing-section section-padding bg-cream-dark">
-      <div class="container">
-        <div class="section-header text-center fade-in-up">
-          <span class="section-subtitle">Fair & Transparent</span>
-          <h2 class="section-title">Simple Pricing Tiers</h2>
-          <p class="section-text">Pricing varies slightly depending on coat condition and behavior. We never charge hidden fees.</p>
-        </div>
-
-        <div class="pricing-grid">
-          <!-- Small Breeds -->
-          <div class="pricing-card fade-in-up delay-100">
-            <div class="pricing-header">
-              <h3 class="tier-name">Small Breeds</h3>
-              <p class="tier-weight">Up to 25 lbs</p>
-              <div class="tier-price">
-                <span class="price-symbol">$</span>
-                <span class="price-value">55</span>
-                <span class="price-term">/visit</span>
-              </div>
-              <p class="tier-examples">Toy Poodle, Shih Tzu, Yorkie, Pug</p>
-            </div>
-            <div class="pricing-body">
-              <ul class="pricing-features">
-                <li><i data-lucide="check" class="feature-check"></i> Gentle Warm Water Bath</li>
-                <li><i data-lucide="check" class="feature-check"></i> High-Velocity Blow Dry</li>
-                <li><i data-lucide="check" class="feature-check"></i> Brush Out & Detangle</li>
-                <li><i data-lucide="check" class="feature-check"></i> Nail Trimming & Buffing</li>
-                <li><i data-lucide="check" class="feature-check"></i> Ear Cleaning & De-plucking</li>
-                <li><i data-lucide="x" class="feature-cross"></i> Scissors Breed-Standard Trim</li>
-              </ul>
-            </div>
-            <div class="pricing-footer">
-              <a href="#booking" class="btn btn-outline btn-full">Book Small Breed</a>
-            </div>
-          </div>
-
-          <!-- Medium Breeds - Most Popular -->
-          <div class="pricing-card popular fade-in-up delay-200">
-            <div class="popular-badge">Most Popular</div>
-            <div class="pricing-header">
-              <h3 class="tier-name">Medium Breeds</h3>
-              <p class="tier-weight">26 - 50 lbs</p>
-              <div class="tier-price">
-                <span class="price-symbol">$</span>
-                <span class="price-value">75</span>
-                <span class="price-term">/visit</span>
-              </div>
-              <p class="tier-examples">Cocker Spaniel, Corgi, Beagle, Frenchie</p>
-            </div>
-            <div class="pricing-body">
-              <ul class="pricing-features">
-                <li><i data-lucide="check" class="feature-check"></i> Gentle Warm Water Bath</li>
-                <li><i data-lucide="check" class="feature-check"></i> High-Velocity Blow Dry</li>
-                <li><i data-lucide="check" class="feature-check"></i> Brush Out & Detangle</li>
-                <li><i data-lucide="check" class="feature-check"></i> Nail Trimming & Buffing</li>
-                <li><i data-lucide="check" class="feature-check"></i> Ear Cleaning & De-plucking</li>
-                <li><i data-lucide="check" class="feature-check"></i> Scissors Breed-Standard Trim</li>
-              </ul>
-            </div>
-            <div class="pricing-footer">
-              <a href="#booking" class="btn btn-primary btn-full">Book Medium Breed</a>
-            </div>
-          </div>
-
-          <!-- Large Breeds -->
-          <div class="pricing-card fade-in-up delay-300">
-            <div class="pricing-header">
-              <h3 class="tier-name">Large Breeds</h3>
-              <p class="tier-weight">51+ lbs</p>
-              <div class="tier-price">
-                <span class="price-symbol">$</span>
-                <span class="price-value">95</span>
-                <span class="price-term">/visit</span>
-              </div>
-              <p class="tier-examples">Golden Retriever, Lab, German Shepherd</p>
-            </div>
-            <div class="pricing-body">
-              <ul class="pricing-features">
-                <li><i data-lucide="check" class="feature-check"></i> Gentle Warm Water Bath</li>
-                <li><i data-lucide="check" class="feature-check"></i> High-Velocity Blow Dry</li>
-                <li><i data-lucide="check" class="feature-check"></i> Premium De-shedding Brush</li>
-                <li><i data-lucide="check" class="feature-check"></i> Nail Trimming & Buffing</li>
-                <li><i data-lucide="check" class="feature-check"></i> Ear Cleaning & De-plucking</li>
-                <li><i data-lucide="check" class="feature-check"></i> Scissors Breed-Standard Trim</li>
-              </ul>
-            </div>
-            <div class="pricing-footer">
-              <a href="#booking" class="btn btn-outline btn-full">Book Large Breed</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="pricing-notes text-center fade-in-up">
-          <p><i data-lucide="info" class="info-icon"></i> Extremely matted coats or behavioral challenges may incur additional fees. We will consult with you beforehand.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="testimonials-section section-padding">
-      <div class="container">
-        <div class="section-header text-center fade-in-up">
-          <span class="section-subtitle">Client Stories</span>
-          <h2 class="section-title">What Pet Parents Say</h2>
-          <p class="section-text">Read notes from the wonderful families we serve everyday in our community.</p>
-        </div>
-
-        <div class="testimonials-slider-container fade-in-up delay-200">
-          <div class="testimonials-wrapper" id="testimonialsWrapper">
             
-            <!-- Slide 1 -->
-            <div class="testimonial-slide">
-              <div class="testimonial-card">
-                <div class="testimonial-stars">
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                </div>
-                <blockquote class="testimonial-quote">
-                  "I was so nervous to bring Cooper for his first groom, but the team at Velvet Paws was incredibly gentle. He came out looking handsome, smelling amazing, and most importantly, totally relaxed!"
-                </blockquote>
-                <div class="testimonial-author">
-                  <div class="author-img-wrapper">
-                    <img src="/images/pet-cooper.png" alt="Golden retriever Cooper" class="author-img" loading="lazy">
-                  </div>
-                  <div class="author-info">
-                    <span class="author-name">Sarah Jenkins</span>
-                    <span class="author-pet">Parent of Cooper (Golden Retriever)</span>
-                  </div>
-                </div>
-              </div>
+            <!-- Step 2 -->
+            <div class="timeline-step">
+              <div class="step-icon-box"><i data-lucide="shield-check"></i></div>
+              <div class="step-num-node">02</div>
+              <h3 class="step-title">We Come to You</h3>
+              <p class="step-desc">Our highly vetted, background-checked team arrives punctually with premium products.</p>
             </div>
 
-            <!-- Slide 2 -->
-            <div class="testimonial-slide">
-              <div class="testimonial-card">
-                <div class="testimonial-stars">
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                </div>
-                <blockquote class="testimonial-quote">
-                  "Absolutely the best nail trim my nervous pug has ever had. Their 'fear-free' approach is real. No shaking, no crying, just calm and quick work. Velvet Paws is a game-changer!"
-                </blockquote>
-                <div class="testimonial-author">
-                  <div class="author-img-wrapper">
-                    <img src="/images/pet-oliver.png" alt="Pug Oliver" class="author-img" loading="lazy">
-                  </div>
-                  <div class="author-info">
-                    <span class="author-name">David Thorne</span>
-                    <span class="author-pet">Parent of Oliver (Pug)</span>
-                  </div>
-                </div>
-              </div>
+            <!-- Step 3 -->
+            <div class="timeline-step">
+              <div class="step-icon-box"><i data-lucide="wand-2"></i></div>
+              <div class="step-num-node">03</div>
+              <h3 class="step-title">Watch the Magic</h3>
+              <p class="step-desc">Sit back, relax, and let our clean experts meticulously scrub and polish your space.</p>
             </div>
 
-            <!-- Slide 3 -->
-            <div class="testimonial-slide">
-              <div class="testimonial-card">
-                <div class="testimonial-stars">
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                  <i data-lucide="star" class="star-filled"></i>
-                </div>
-                <blockquote class="testimonial-quote">
-                  "The de-shedding treatment is magic. Maya is a husky mix and usually drops hair everywhere, but after her session at Velvet Paws, shedding was reduced dramatically. She looks so glossy!"
-                </blockquote>
-                <div class="testimonial-author">
-                  <div class="author-img-wrapper">
-                    <img src="/images/pet-maya.png" alt="Husky Maya" class="author-img" loading="lazy">
-                  </div>
-                  <div class="author-info">
-                    <span class="author-name">Elena Rostova</span>
-                    <span class="author-pet">Parent of Maya (Husky Mix)</span>
-                  </div>
-                </div>
-              </div>
+            <!-- Step 4 -->
+            <div class="timeline-step celebration-step">
+              <div class="step-icon-box"><i data-lucide="smile"></i></div>
+              <div class="step-num-node">04</div>
+              <h3 class="step-title">Enjoy the Clean</h3>
+              <p class="step-desc">Step into a fresh home. Guaranteed spotless, or we return to fix it for free.</p>
             </div>
-
-          </div>
-
-          <!-- Slider Controls -->
-          <div class="slider-controls">
-            <button class="slider-arrow prev-arrow" id="prevSlide" aria-label="Previous Testimonial">
-              <i data-lucide="chevron-left"></i>
-            </button>
-            <div class="slider-dots" id="sliderDots">
-              <!-- Dynamically populated -->
-            </div>
-            <button class="slider-arrow next-arrow" id="nextSlide" aria-label="Next Testimonial">
-              <i data-lucide="chevron-right"></i>
-            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Booking & Contact Section -->
-    <section id="booking" class="booking-section section-padding bg-cream-dark">
+    <!-- Booking Section (Wizard Form) -->
+    <section id="booking" class="booking-section section-padding bg-offwhite">
       <div class="container booking-container">
         
-        <!-- Form Column -->
-        <div class="booking-form-wrapper fade-in-up">
-          <div class="booking-form-header">
-            <h2 class="section-title">Schedule a Spa Day</h2>
-            <p>Fill out our short request form, and our coordinator will confirm your spot shortly.</p>
-          </div>
-          
-          <form id="bookingForm" class="booking-form" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="ownerName">Your Name *</label>
-                <input type="text" id="ownerName" name="ownerName" required placeholder="Jane Doe">
-                <span class="error-msg">Please enter your name</span>
-              </div>
-              <div class="form-group">
-                <label for="phone">Phone Number *</label>
-                <input type="tel" id="phone" name="phone" required placeholder="(206) 555-0199">
-                <span class="error-msg">Please enter a valid phone number</span>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="petName">Pet's Name *</label>
-                <input type="text" id="petName" name="petName" required placeholder="Fluffy">
-                <span class="error-msg">Please enter your pet's name</span>
-              </div>
-              <div class="form-group">
-                <label for="breedSize">Breed Size *</label>
-                <select id="breedSize" name="breedSize" required>
-                  <option value="" disabled selected>Select size...</option>
-                  <option value="small">Small Breed (Up to 25 lbs)</option>
-                  <option value="medium">Medium Breed (26-50 lbs)</option>
-                  <option value="large">Large Breed (51+ lbs)</option>
-                </select>
-                <span class="error-msg">Please select a breed size</span>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="service">Select Service *</label>
-                <select id="service" name="service" required>
-                  <option value="" disabled selected>Select service...</option>
-                  <option value="bath">Bath & Blow Dry</option>
-                  <option value="groom">Full Groom</option>
-                  <option value="nail">Nail Trim & File</option>
-                  <option value="teeth">Teeth Cleaning</option>
-                  <option value="deshed">De-shedding Treatment</option>
-                  <option value="puppy">Puppy First Groom</option>
-                </select>
-                <span class="error-msg">Please select a service</span>
-              </div>
-              <div class="form-group">
-                <label for="date">Preferred Date *</label>
-                <input type="date" id="date" name="date" required>
-                <span class="error-msg">Please choose a date</span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="notes">Special Requirements / Notes (Optional)</label>
-              <textarea id="notes" name="notes" rows="3" placeholder="Tell us about allergies, fears, or physical conditions..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-full btn-lg">Request Appointment</button>
-          </form>
-        </div>
-
-        <!-- Info Column & Map -->
-        <div class="contact-info-wrapper fade-in-up delay-200">
-          <div class="info-card">
-            <h3>Visit the Spa</h3>
+        <!-- Left Panel: Trust & Contact -->
+        <div class="booking-info-panel fade-up">
+          <div class="booking-info-content">
+            <span class="info-eyebrow">Luxury Experience</span>
+            <blockquote class="booking-quote">
+              "Ready for the cleanest space of your life?"
+            </blockquote>
             
-            <div class="info-item">
-              <span class="info-icon-wrapper"><i data-lucide="map-pin"></i></span>
-              <div class="info-text">
-                <strong>Address</strong>
-                <p>1208 Pine Street, Seattle, WA 98101</p>
+            <ul class="booking-checks-list">
+              <li><i data-lucide="check" class="check-icon"></i> Free cancellation up to 24 hours</li>
+              <li><i data-lucide="check" class="check-icon"></i> Instant digital confirmation</li>
+              <li><i data-lucide="check" class="check-icon"></i> Fully vetted, insured cleaners</li>
+              <li><i data-lucide="check" class="check-icon"></i> 100% eco-friendly products</li>
+              <li><i data-lucide="check" class="check-icon"></i> Satisfaction guarantee</li>
+            </ul>
+
+            <div class="booking-contacts">
+              <div class="contact-line">
+                <i data-lucide="phone"></i>
+                <a href="tel:5550000000">(555) 000-0000</a>
+              </div>
+              <div class="contact-line">
+                <i data-lucide="mail"></i>
+                <a href="mailto:hello@cleaningco.com">hello@cleaningco.com</a>
               </div>
             </div>
 
-            <div class="info-item">
-              <span class="info-icon-wrapper"><i data-lucide="clock"></i></span>
-              <div class="info-text">
-                <strong>Hours of Operation</strong>
-                <p>Monday – Saturday: 8:00 AM – 6:00 PM<br>Sunday: Closed</p>
+            <!-- Google Review Widget -->
+            <div class="google-review-widget">
+              <div class="review-stars">
+                <i data-lucide="star"></i>
+                <i data-lucide="star"></i>
+                <i data-lucide="star"></i>
+                <i data-lucide="star"></i>
+                <i data-lucide="star"></i>
               </div>
-            </div>
-
-            <div class="info-item">
-              <span class="info-icon-wrapper"><i data-lucide="phone"></i></span>
-              <div class="info-text">
-                <strong>Call / Text</strong>
-                <p>(206) 555-0145</p>
-              </div>
-            </div>
-
-            <div class="info-item">
-              <span class="info-icon-wrapper"><i data-lucide="mail"></i></span>
-              <div class="info-text">
-                <strong>Email</strong>
-                <p>hello@velvetpaws.com</p>
-              </div>
-            </div>
-
-            <div class="social-links-block">
-              <strong>Follow Us on Instagram</strong>
-              <p>We post client transformation photos daily!</p>
-              <div class="social-icons">
-                <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram"></i></a>
-                <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook"></i></a>
-                <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Interactive Styled Map -->
-          <div class="map-container-wrapper">
-            <div id="map" class="map-canvas"></div>
-            <div class="map-loading-placeholder">
-              <i data-lucide="map" class="map-placeholder-icon"></i>
-              <span>Loading SPA Location Map...</span>
+              <span class="review-label"><strong>4.9 Rating</strong> — Read 200+ customer reviews</span>
             </div>
           </div>
         </div>
 
+        <!-- Right Panel: Multi-Step Form -->
+        <div class="booking-form-panel fade-up delay-200">
+          <!-- Live Estimate Header -->
+          <div class="form-wizard-header">
+            <div class="progress-bar-container">
+              <span class="progress-text" id="progressText">Step 1 of 4</span>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressFill"></div>
+              </div>
+            </div>
+            <div class="live-price-estimator">
+              <span class="estimate-label">ESTIMATED PRICE</span>
+              <span class="estimate-val" id="estimatePrice">$120–$160</span>
+            </div>
+          </div>
+
+          <form id="wizardForm" class="wizard-form" novalidate>
+            
+            <!-- STEP 1: Service Selector -->
+            <div class="wizard-step active" data-step="1">
+              <h3 class="step-heading">What do you need cleaned?</h3>
+              <p class="step-subheading">Select your primary cleaning category to calculate base rates.</p>
+              
+              <div class="services-wizard-grid">
+                <div class="wizard-selector-card active" data-value="home" data-price="120">
+                  <div class="selector-icon"><i data-lucide="home"></i></div>
+                  <span class="selector-title">Home Clean</span>
+                </div>
+                <div class="wizard-selector-card" data-value="office" data-price="149">
+                  <div class="selector-icon"><i data-lucide="briefcase"></i></div>
+                  <span class="selector-title">Office</span>
+                </div>
+                <div class="wizard-selector-card" data-value="carpet" data-price="99">
+                  <div class="selector-icon"><i data-lucide="sofa"></i></div>
+                  <span class="selector-title">Carpet</span>
+                </div>
+                <div class="wizard-selector-card" data-value="moveout" data-price="249">
+                  <div class="selector-icon"><i data-lucide="package"></i></div>
+                  <span class="selector-title">Move Out</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Space Details -->
+            <div class="wizard-step" data-step="2">
+              <h3 class="step-heading">Tell us about the space</h3>
+              <p class="step-subheading">Specify room details and add-on luxury treatments.</p>
+              
+              <div class="form-field-group">
+                <label class="wizard-label">Property Type</label>
+                <div class="selector-pills-row" id="propertyTypeGroup">
+                  <button type="button" class="pill-btn active" data-value="house">House</button>
+                  <button type="button" class="pill-btn" data-value="apartment">Apartment</button>
+                  <button type="button" class="pill-btn" data-value="condo">Condo</button>
+                </div>
+              </div>
+
+              <div class="form-field-group-row">
+                <div class="form-field-group">
+                  <label class="wizard-label">Bedrooms</label>
+                  <div class="selector-pills-row" id="bedroomsGroup">
+                    <button type="button" class="pill-btn active" data-value="1" data-addprice="0">1</button>
+                    <button type="button" class="pill-btn" data-value="2" data-addprice="30">2</button>
+                    <button type="button" class="pill-btn" data-value="3" data-addprice="60">3</button>
+                    <button type="button" class="pill-btn" data-value="4" data-addprice="90">4+</button>
+                  </div>
+                </div>
+
+                <div class="form-field-group">
+                  <label class="wizard-label">Bathrooms</label>
+                  <div class="selector-pills-row" id="bathroomsGroup">
+                    <button type="button" class="pill-btn active" data-value="1" data-addprice="0">1</button>
+                    <button type="button" class="pill-btn" data-value="2" data-addprice="20">2</button>
+                    <button type="button" class="pill-btn" data-value="3" data-addprice="40">3+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field-group">
+                <label class="wizard-label">Select Extras</label>
+                <div class="extras-checkbox-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="extraOven" value="oven" data-price="40">
+                    <span class="checkbox-visual"></span>
+                    <span class="checkbox-label">Inside Oven (+$40)</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="extraFridge" value="fridge" data-price="40">
+                    <span class="checkbox-visual"></span>
+                    <span class="checkbox-label">Inside Fridge (+$40)</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="extraWindows" value="windows" data-price="50">
+                    <span class="checkbox-visual"></span>
+                    <span class="checkbox-label">Windows (+$50)</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="extraLaundry" value="laundry" data-price="30">
+                    <span class="checkbox-visual"></span>
+                    <span class="checkbox-label">Laundry (+$30)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Date & Frequency -->
+            <div class="wizard-step" data-step="3">
+              <h3 class="step-heading">Pick your perfect time</h3>
+              <p class="step-subheading">Schedule a time. Recurring visits enjoy significant savings.</p>
+
+              <div class="form-field-group-row">
+                <div class="form-field-group flex-2">
+                  <label for="bookingDate" class="wizard-label">Preferred Date *</label>
+                  <input type="date" id="bookingDate" name="bookingDate" required class="wizard-input">
+                  <span class="wizard-error">Please choose a valid upcoming date.</span>
+                </div>
+                <div class="form-field-group flex-3">
+                  <label class="wizard-label">Preferred Time Slot *</label>
+                  <div class="selector-pills-row" id="timeSlotGroup">
+                    <button type="button" class="pill-btn active" data-value="morning">Morning (8-12)</button>
+                    <button type="button" class="pill-btn" data-value="afternoon">Afternoon (12-4)</button>
+                    <button type="button" class="pill-btn" data-value="evening">Evening (4-8)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field-group">
+                <label class="wizard-label">Service Frequency</label>
+                <div class="frequency-grid">
+                  <div class="freq-card active" data-value="onetime" data-discount="1">
+                    <span class="freq-title">One-Time</span>
+                    <span class="freq-sub">No commitments</span>
+                  </div>
+                  <div class="freq-card" data-value="weekly" data-discount="0.8">
+                    <span class="discount-badge">Save 20%</span>
+                    <span class="freq-title">Weekly</span>
+                    <span class="freq-sub">Continuous freshness</span>
+                  </div>
+                  <div class="freq-card" data-value="biweekly" data-discount="0.85">
+                    <span class="discount-badge">Save 15%</span>
+                    <span class="freq-title">Bi-Weekly</span>
+                    <span class="freq-sub">Perfect balance</span>
+                  </div>
+                  <div class="freq-card" data-value="monthly" data-discount="0.9">
+                    <span class="discount-badge">Save 10%</span>
+                    <span class="freq-title">Monthly</span>
+                    <span class="freq-sub">Thorough reset</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: Personal Info -->
+            <div class="wizard-step" data-step="4">
+              <h3 class="step-heading">Almost done!</h3>
+              <p class="step-subheading">Enter your contact details. No charges are billed until services are completed.</p>
+
+              <div class="form-field-group">
+                <div class="floating-input-wrapper">
+                  <input type="text" id="fullName" name="fullName" required placeholder=" " class="floating-input">
+                  <label for="fullName" class="floating-label">Full Name *</label>
+                  <span class="wizard-error">Please enter your full name.</span>
+                </div>
+              </div>
+
+              <div class="form-field-group-row">
+                <div class="form-field-group">
+                  <div class="floating-input-wrapper">
+                    <input type="email" id="email" name="email" required placeholder=" " class="floating-input">
+                    <label for="email" class="floating-label">Email Address *</label>
+                    <span class="wizard-error">Please enter a valid email address.</span>
+                  </div>
+                </div>
+                <div class="form-field-group">
+                  <div class="floating-input-wrapper">
+                    <input type="tel" id="tel" name="tel" required placeholder=" " class="floating-input">
+                    <label for="tel" class="floating-label">Phone Number *</label>
+                    <span class="wizard-error">Provide a valid 10-digit number.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field-group">
+                <div class="floating-input-wrapper">
+                  <input type="text" id="address" name="address" required placeholder=" " class="floating-input">
+                  <label for="address" class="floating-label">Service Address *</label>
+                  <span class="wizard-error">Please provide your service address.</span>
+                </div>
+              </div>
+
+              <div class="form-field-group">
+                <label for="specialNotes" class="wizard-label">Special Instructions (Optional)</label>
+                <textarea id="specialNotes" name="specialNotes" rows="2" placeholder="Gate codes, pets, key locations..." class="wizard-textarea"></textarea>
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="wizard-nav-buttons">
+              <button type="button" class="btn btn-outline" id="prevBtn" style="display: none;">Back</button>
+              <button type="button" class="btn btn-primary" id="nextBtn">Continue</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">Confirm My Booking <i data-lucide="arrow-right"></i></button>
+            </div>
+          </form>
+
+          <!-- Success Screen (Post Submit) -->
+          <div class="wizard-success-state" id="successState" style="display: none;">
+            <div class="success-icon-wrapper">
+              <svg class="checkmark-svg" viewBox="0 0 52 52">
+                <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+              </svg>
+            </div>
+            <h3 class="success-title">You're booked! 🎉</h3>
+            <p class="success-text">Thank you, <span id="confName">Client</span>. We've reserved your slot on <strong id="confDate">June 25, 2026</strong>. A confirmation email has been dispatched to <span id="confEmail">email</span>.</p>
+            
+            <div class="calendar-add-container">
+              <span class="add-cal-label">Add to Calendar:</span>
+              <div class="calendar-buttons">
+                <button class="cal-btn" id="addGoogleCal"><i data-lucide="calendar-plus"></i> Google</button>
+                <button class="cal-btn" id="addAppleCal"><i data-lucide="calendar"></i> Apple</button>
+                <button class="cal-btn" id="addOutlookCal"><i data-lucide="mail"></i> Outlook</button>
+              </div>
+            </div>
+            <button class="btn btn-outline" id="btnRestartWizard">Book Another Session</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Testimonials Section (Masonry Grid) -->
+    <section id="testimonials" class="testimonials-section section-padding">
+      <div class="container">
+        <div class="section-header text-center fade-up">
+          <span class="section-subtitle">Customer Praise</span>
+          <h2 class="section-title">Don't Take Our Word for It</h2>
+          <p class="section-text text-center-max">Real reviews from homeowners and businesses who trust CleanCo every week.</p>
+        </div>
+
+        <!-- Masonry Grid -->
+        <div class="testimonials-masonry-grid">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card fade-up delay-100">
+            <div class="card-stars">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <blockquote class="card-quote">
+              "The deep clean of our home was outstanding. Every chrome faucet is polished to a mirror shine, and they managed to make our kitchen look brand new. The attention to detail is Apple-level."
+            </blockquote>
+            <div class="card-author">
+              <div class="author-img-box">
+                <img src="/images/avatar-1.svg" alt="User Avatar">
+              </div>
+              <div class="author-details">
+                <span class="author-name">Emily Watson</span>
+                <span class="author-role">Homeowner in Capitol Hill</span>
+              </div>
+            </div>
+            <span class="service-tag">Deep Clean</span>
+          </div>
+
+          <!-- Testimonial 2 (Featured Card - Full Width / Dark) -->
+          <div class="testimonial-card featured-testimonial fade-up delay-200">
+            <div class="featured-split-layout">
+              <div class="featured-text-column">
+                <div class="card-stars">
+                  <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+                </div>
+                <blockquote class="card-quote">
+                  "Having CleanCo reset our Airbnb properties has completely transformed our operations. Our guest ratings jumped to a perfect 5.0 for cleanliness, and guest reviews regularly mention how amazing the space smells. True luxury lifestyle service!"
+                </blockquote>
+                <div class="card-author">
+                  <div class="author-details">
+                    <span class="author-name">Marcus Vance</span>
+                    <span class="author-role">Superhost, 8 Properties in Seattle</span>
+                  </div>
+                </div>
+                
+                <button class="watch-video-btn" id="watchStoryBtn">
+                  <div class="play-circle"><i data-lucide="play"></i></div>
+                  <span>Watch Marcus's Story</span>
+                </button>
+              </div>
+
+              <div class="featured-image-column">
+                <img src="/images/customer-sarah.png" alt="Marcus smiling in his immaculate loft">
+                <div class="image-gradient-cover"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card fade-up delay-300">
+            <div class="card-stars">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <blockquote class="card-quote">
+              "Outstanding commercial cleaning. They handle our 50-person workspace every Sunday. Mondays feel incredibly refreshing, and our employees have noticed the difference. The team is insured, professional, and swift."
+            </blockquote>
+            <div class="card-author">
+              <div class="author-img-box">
+                <img src="/images/avatar-2.svg" alt="User Avatar">
+              </div>
+              <div class="author-details">
+                <span class="author-name">Alex Thorne</span>
+                <span class="author-role">Office Manager at DevCo</span>
+              </div>
+            </div>
+            <span class="service-tag">Office Cleaning</span>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="testimonial-card fade-up delay-100">
+            <div class="card-stars">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <blockquote class="card-quote">
+              "We have bi-weekly maintenance. The scheduling wizard is seamless, and they use non-toxic, eco-friendly products that are safe for our cat. Reliable, trustworthy, and worth every dollar."
+            </blockquote>
+            <div class="card-author">
+              <div class="author-img-box">
+                <img src="/images/avatar-3.svg" alt="User Avatar">
+              </div>
+              <div class="author-details">
+                <span class="author-name">Jessica Parker</span>
+                <span class="author-role">Homeowner in Queen Anne</span>
+              </div>
+            </div>
+            <span class="service-tag">Bi-Weekly Care</span>
+          </div>
+
+          <!-- Testimonial 5 -->
+          <div class="testimonial-card fade-up delay-200">
+            <div class="card-stars">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <blockquote class="card-quote">
+              "Incredible move-out cleaning service. Our landlord did a thorough walkthrough and complimented the cleaning. We got our full security deposit refunded without any hassle. Highly recommend!"
+            </blockquote>
+            <div class="card-author">
+              <div class="author-img-box">
+                <img src="/images/avatar-4.svg" alt="User Avatar">
+              </div>
+              <div class="author-details">
+                <span class="author-name">Ryan Fletcher</span>
+                <span class="author-role">Renter in Ballard</span>
+              </div>
+            </div>
+            <span class="service-tag">Move Out Detailing</span>
+          </div>
+        </div>
+
+        <!-- Platform Badges -->
+        <div class="platform-badges-row fade-up delay-300">
+          <div class="platform-badge">
+            <span class="badge-source">Google</span>
+            <span class="badge-score">4.9 ★★★★★</span>
+          </div>
+          <div class="platform-badge">
+            <span class="badge-source">Yelp</span>
+            <span class="badge-score">4.8 ★★★★★</span>
+          </div>
+          <div class="platform-badge">
+            <span class="badge-source">Facebook</span>
+            <span class="badge-score">5.0 ★★★★★</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Counter Banner -->
+    <section class="stats-banner-section section-padding">
+      <div class="container stats-banner-container">
+        <!-- Stat 1 -->
+        <div class="stats-banner-card fade-up delay-100">
+          <div class="banner-stat-num" data-target="2847">0</div>
+          <div class="banner-stat-label">Homes Cleaned</div>
+        </div>
+        <div class="banner-stat-divider"></div>
+        <!-- Stat 2 -->
+        <div class="stats-banner-card fade-up delay-200">
+          <div class="banner-stat-num" data-target="4.9" data-decimals="1">0</div>
+          <div class="banner-stat-label">Average Rating</div>
+        </div>
+        <div class="banner-stat-divider"></div>
+        <!-- Stat 3 -->
+        <div class="stats-banner-card fade-up delay-300">
+          <div class="banner-stat-num" data-target="99">0</div>
+          <div class="banner-stat-label">Would Recommend Us</div>
+        </div>
+        <div class="banner-stat-divider"></div>
+        <!-- Stat 4 -->
+        <div class="stats-banner-card fade-up delay-400">
+          <div class="banner-stat-num" data-target="6">0</div>
+          <div class="banner-stat-label">Years Serving Seattle</div>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-container">
-      <div class="footer-brand">
-        <a href="#" class="logo">
-          <span class="logo-icon"><i data-lucide="scissors"></i></span>
-          <span class="logo-text">Velvet Paws</span>
-        </a>
-        <p class="footer-tagline">Stress-free, gentle grooming using eco-friendly products. Your pet's home away from home.</p>
+    <div class="container footer-top-row">
+      <div class="footer-brand-column">
+        <blockquote class="footer-tagline">
+          Every space deserves to shine.
+        </blockquote>
+        
+        <div class="newsletter-form-container">
+          <label for="newsletterEmail" class="newsletter-label">Subscribe to our newsletter for cleaning tips & exclusive promotions.</label>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" required placeholder="your.email@gmail.com" class="newsletter-input">
+            <button type="submit" class="newsletter-btn"><i data-lucide="arrow-right"></i></button>
+          </form>
+          <span class="newsletter-success" id="newsletterSuccess">Subscribed! Check your inbox.</span>
+        </div>
       </div>
 
-      <div class="footer-nav">
-        <h4>Navigation</h4>
+      <div class="footer-nav-column">
+        <h4>Services</h4>
         <ul>
-          <li><a href="#hero">Home</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#booking">Book Now</a></li>
+          <li><a href="#services">Deep Home Clean</a></li>
+          <li><a href="#services">Regular Maintenance</a></li>
+          <li><a href="#services">Move In / Move Out</a></li>
+          <li><a href="#services">Office & Commercial</a></li>
         </ul>
       </div>
 
-      <div class="footer-instagram-feed">
-        <h4>Instagram Gallery</h4>
-        <div class="insta-grid">
-          <div class="insta-item">
-            <img src="/images/insta1.png" alt="Groomed golden retriever" loading="lazy">
-            <div class="insta-overlay"><i data-lucide="instagram"></i></div>
-          </div>
-          <div class="insta-item">
-            <img src="/images/insta2.png" alt="Clean pug smiling" loading="lazy">
-            <div class="insta-overlay"><i data-lucide="instagram"></i></div>
-          </div>
-          <div class="insta-item">
-            <img src="/images/insta3.png" alt="Groomer styling a poodle" loading="lazy">
-            <div class="insta-overlay"><i data-lucide="instagram"></i></div>
-          </div>
-          <div class="insta-item">
-            <img src="/images/insta4.png" alt="Happy wet dog in tub" loading="lazy">
-            <div class="insta-overlay"><i data-lucide="instagram"></i></div>
-          </div>
-        </div>
+      <div class="footer-nav-column">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#hero">About Us</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#before-after">Before & After</a></li>
+          <li><a href="#booking">Book Online</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav-column">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#booking">Contact Us</a></li>
+          <li><a href="#booking">FAQ</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Partner Program</a></li>
+        </ul>
       </div>
     </div>
 
-    <div class="container footer-bottom">
-      <p class="copyright">&copy; 2026 Velvet Paws Spa. All rights reserved.</p>
-      <div class="footer-legal">
+    <div class="container footer-bottom-row">
+      <div class="footer-logo">
+        <a href="#" class="logo">
+          <span class="logo-text">CleanCo</span>
+          <span class="logo-dot">.</span>
+        </a>
+        <span class="footer-copy">&copy; 2026 CleanCo. All rights reserved.</span>
+      </div>
+
+      <div class="footer-legal-links">
         <a href="#">Privacy Policy</a>
-        <span class="footer-separator">•</span>
+        <span class="legal-divider">•</span>
         <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-social-icons">
+        <a href="#" class="social-icon icon-instagram" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+        <a href="#" class="social-icon icon-facebook" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+        <a href="#" class="social-icon icon-x" aria-label="X">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" class="social-icon icon-tiktok" aria-label="TikTok">
+          <!-- custom tiktok svg since it matches platform logo -->
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.74-3.94-1.78-.22-.22-.43-.46-.62-.71v7.1c0 2.01-.52 4.09-1.92 5.56-1.57 1.7-4.14 2.38-6.38 2.05-2.61-.34-4.99-2.18-5.78-4.75-.98-3.04.28-6.73 3.04-8.19 1.18-.65 2.54-.88 3.86-.74V13.5c-1.1-.33-2.35-.11-3.28.53-.98.66-1.53 1.88-1.48 3.08.01 1.45.92 2.82 2.3 3.23.95.31 2.04.14 2.84-.44.75-.54 1.17-1.44 1.17-2.37V.02h.02z"/></svg>
+        </a>
+        <a href="#" class="social-icon icon-google" aria-label="Google"><i data-lucide="search"></i></a>
       </div>
     </div>
   </footer>
 
-  <!-- Booking Success Modal -->
-  <div class="booking-modal-overlay" id="successModal">
-    <div class="booking-modal-card">
-      <button class="modal-close" id="closeModal" aria-label="Close dialog">&times;</button>
-      <div class="modal-success-icon">
-        <i data-lucide="check-circle-2"></i>
-      </div>
-      <h3 class="modal-title">Booking Requested!</h3>
-      <p class="modal-text">
-        Thank you, <strong id="summaryOwner">Jane</strong>! We have received your request to groom <strong id="summaryPet">Fluffy</strong> for <strong id="summaryService">Bath & Blow Dry</strong> on <strong id="summaryDate">June 25, 2026</strong>.
-      </p>
-      <p class="modal-subtext">
-        Our receptionist will call/text you at <strong id="summaryPhone">(206) 555-0199</strong> in the next 2 hours to confirm your final booking time.
-      </p>
-      <button class="btn btn-primary" id="btnModalOk">Awesome!</button>
-    </div>
-  </div>
-
-  <!-- Leaflet Map JS for interactive map -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  
   <script type="module" src="/main.js"></script>
 </body>
 </html>
